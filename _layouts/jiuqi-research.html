@@ -1,0 +1,586 @@
+{% raw %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiuqi Wei 魏久麒 · Ant Research</title>
+  <meta name="description" content="Jiuqi Wei (魏久麒), research scientist at Ant Research in Beijing. Research on vector databases, data agents, LLM inference acceleration and data interoperability.">
+  <meta name="author" content="Jiuqi Wei">
+  <meta property="og:title" content="Jiuqi Wei 魏久麒 · Ant Research">
+  <meta property="og:description" content="Research, publications, and talks on vector search and data management.">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="jiuqi/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="jiuqi/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="jiuqi/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="jiuqi/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('jw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script defer src="jiuqi/main.js"></script>
+  <script defer src="jiuqi/vectors.js"></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Jiuqi Wei","alternateName":"魏久麒","jobTitle":"Research Scientist","worksFor":{"@type":"Organization","name":"Ant Research"},"url":"https://weijiuqi.github.io/homepage/","sameAs":["https://github.com/WeiJiuQi","https://scholar.google.com/citations?user=VRmVXkMAAAAJ","https://dblp.org/pid/353/5203.html"]}
+  </script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.3A9.3 9.3 0 1 1 10.7 3 7.3 7.3 0 0 0 21 13.3Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.3M12 20.2v2.3M1.5 12h2.3M20.2 12h2.3M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.4 10c0 5.7-7.4 12-7.4 12S4.6 15.7 4.6 10a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.65 11.65 0 0 0 8.31 23.3c.59.1.8-.25.8-.56v-2.16c-3.25.7-3.94-1.37-3.94-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.41.97.1-.76.41-1.27.75-1.56-2.59-.29-5.31-1.3-5.31-5.77 0-1.28.45-2.32 1.2-3.14-.12-.3-.52-1.49.11-3.1 0 0 .98-.31 3.21 1.2a11.04 11.04 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.49-2.73 5.47-5.33 5.76.42.37.79 1.07.79 2.17v3.17c0 .31.21.67.81.56A11.65 11.65 0 0 0 12 .6Z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6L1 9Z" fill="currentColor" stroke-width="1.1"/><path d="M5.2 12.2V17c4 3.3 9.6 3.3 13.6 0v-4.8M22 9v7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.1"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6.5-6Z"/><path d="M13 2v6h7M8 12h8M8 16h6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 13c0-5 2-8 7-9v3c-2.3 1-3.2 2.6-3.2 4H10v8H3Zm11 0c0-5 2-8 7-9v3c-2.3 1-3.2 2.6-3.2 4H21v8h-7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5c0-1.5-.6-2-2-2H5a2 2 0 0 0-2 2v9c0 1.5.5 2 2 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6m2 5 6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 7 1-5.1 4.9 1.2 7L12 18l-6.1 3.2 1.2-7L2 9.3l7-1Z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m8 12-2 10 6-3 6 3-2-10"/></symbol>
+</svg>
+  <a class="skip" href="#publications">Skip to publications</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#about"><img src="jiuqi/assets/mark.svg" alt="" width="36" height="36">Jiuqi Wei</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#service">Service</a>
+        <a href="#honors">Honors</a>
+        <a href="#talks">Talks</a>
+      </nav>
+      <div class="utilities scripted">
+        <button id="theme" type="button" class="square" aria-label="Dark mode"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button id="menu" type="button" class="square" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="about" class="intro">
+      <canvas id="vectors" aria-hidden="true"></canvas>
+      <div class="wrap lead">
+        <div class="identity">
+          <h1><span lang="en">Jiuqi Wei</span> <span lang="zh-CN" class="han">魏久麒</span></h1>
+          <div class="role">
+            <span>Research Scientist at <a href="https://www.antresearch.com/" target="_blank" rel="noopener noreferrer">Ant Research</a></span>
+            <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg>Beijing, China</span>
+          </div>
+        </div>
+        <div class="portrait">
+          <img width="1120" height="1120" fetchpriority="high" src="jiuqi/assets/jiuqi-wei.jpg" alt="Jiuqi Wei">
+        </div>
+        <div class="bio">
+          <p>I earned my Ph.D. from the <a href="https://english.ict.cas.cn/" target="_blank" rel="noopener noreferrer">Institute of Computing Technology, Chinese Academy of Sciences</a> in 2025, advised by <a href="https://www.weforum.org/people/lee-xiaodong/" target="_blank" rel="noopener noreferrer">Xiaodong Lee</a> and <a href="https://helios2.mi.parisdescartes.fr/~themisp/" target="_blank" rel="noopener noreferrer">Themis Palpanas</a>. I received my bachelor’s degree from <a href="https://en.nankai.edu.cn/" target="_blank" rel="noopener noreferrer">Nankai University</a> in 2019.</p>
+          <p>I’m always open to new ideas and <strong>research collaborations</strong>. If you’d like to work with me as a <strong>research intern</strong>, please <a href="mailto:weijiuqi.wjq@antgroup.com" class="email-link">email me</a> about the problems you’d like to explore.</p>
+          <div class="profiles">
+            <a class="button primary email-link" href="mailto:weijiuqi.wjq@antgroup.com" id="email"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+            <a class="button" href="https://scholar.google.com/citations?user=VRmVXkMAAAAJ" target="_blank" rel="noopener noreferrer"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
+            <a class="button" href="https://github.com/WeiJiuQi" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="research">
+      <h2>Research Interests</h2>
+      <div class="topics">
+        <article class="topic">
+          <svg class="topic-icon" aria-hidden="true" viewBox="0 0 44 44"><ellipse cx="21" cy="10" rx="14" ry="5.6"/><path d="M7 10v20a14 5.6 0 0 0 20 5M35 10v9M7 20a14 5.6 0 0 0 13 5.6"/><circle cx="31" cy="28" r="7" class="tint"/><path d="m36.5 33.5 5.5 5.6"/></svg>
+          <div>
+            <h3>Vector Databases</h3>
+            <p>Vector search involves a trade-off between <span class="level-1">retrieval </span>accuracy, query latency, and memory use<span class="level-2"> as datasets grow</span><span class="level-4">, query patterns shift,</span><span class="level-3"> and the relevance of each result changes over time</span>.</p>
+            <div class="works"><a href="https://doi.org/10.1145/3709729" target="_blank" rel="noopener noreferrer" title="Subspace Collision: An Efficient and Accurate Framework for High-dimensional Approximate Nearest Neighbor Search">SuCo</a><a href="https://doi.org/10.1145/3802118" target="_blank" rel="noopener noreferrer" title="TaCo: Data-adaptive and Query-aware Subspace Collision for High-dimensional Approximate Nearest Neighbor Search">TaCo</a><a href="https://doi.org/10.14778/3665844.3665854" target="_blank" rel="noopener noreferrer" title="DET-LSH: A Locality-Sensitive Hashing Scheme with Dynamic Encoding Tree for Approximate Nearest Neighbor Search">DET-LSH</a><a href="https://arxiv.org/abs/2609.00548" target="_blank" rel="noopener noreferrer">TANGO</a></div>
+          </div>
+        </article>
+        <article class="topic">
+          <svg class="topic-icon" aria-hidden="true" viewBox="0 0 44 44"><path d="M11 12h22a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5Z" class="tint"/><path d="M22 12V8M2 21v6m40-6v6M15 21v3m14-3v3m-11 5h8"/><circle cx="22" cy="5" r="2.5"/></svg>
+          <div>
+            <h3>Data Agents</h3>
+            <p>A key challenge for data agents is turning ambiguous questions into <span class="level-1">reliable </span><span class="level-2">multi-step </span>analyses across <span class="level-2">heterogeneous </span>data sources<span class="level-3"> with different schemas</span><span class="level-4"> and conflicting definitions of the same metrics</span>.</p>
+            <div class="works"><a href="https://en.oceanbase.com/blog/what-it-takes-to-build-a-reliable-data-agent" target="_blank" rel="noopener noreferrer">Scout at OceanBase</a></div>
+          </div>
+        </article>
+        <article class="topic">
+          <svg class="topic-icon" aria-hidden="true" viewBox="0 0 44 44"><rect x="8.5" y="8.5" width="27" height="27" rx="5"/><path d="M14 3v5m8-5v5m8-5v5M14 36v5m8-5v5m8-5v5M3 14h5m-5 8h5m-5 8h5m28-16h5m-5 8h5m-5 8h5"/><path class="tint" d="m24 13-9 11h6l-1 7 9-11h-6Z"/></svg>
+          <div>
+            <h3>LLM Inference Acceleration</h3>
+            <p>Sparse attention cuts the cost of processing long prompts<span class="level-1"> and generating text</span> by selecting relevant tokens<span class="level-2"> for each attention head</span><span class="level-3"> so the model reads less data from memory</span><span class="level-4"> at each step of generation</span>.</p>
+            <div class="works"><a href="https://arxiv.org/abs/2604.08584" target="_blank" rel="noopener noreferrer">CSAttention</a><a href="https://arxiv.org/abs/2609.20971" target="_blank" rel="noopener noreferrer">RBS-Attention</a></div>
+          </div>
+        </article>
+        <article class="topic">
+          <svg class="topic-icon" aria-hidden="true" viewBox="0 0 44 44"><rect x="4" y="5" width="14" height="14" rx="3" class="tint"/><rect x="26" y="25" width="14" height="14" rx="3" class="tint"/><path d="M24 11h7a3 3 0 0 1 3 3v5m-4-4 4 4 4-4M20 33h-7a3 3 0 0 1-3-3v-5m-4 4 4-4 4 4"/></svg>
+          <div>
+            <h3>Data Interoperability</h3>
+            <p>Data interoperability lets people share data across applications<span class="level-1">, set access rules</span><span class="level-1">,</span> and control cross-border transfers<span class="level-2"> of personal data</span><span class="level-3"> under local privacy laws</span><span class="level-4"> in both the sending and receiving countries</span>.</p>
+            <div class="works"><a href="https://doi.org/10.1007/s11280-025-01337-z" target="_blank" rel="noopener noreferrer" title="Dominate data by yourself: a decentralized scheme for data interoperation when data is decoupled from applications">DIA</a><a href="https://doi.org/10.1016/j.comnet.2024.110774" target="_blank" rel="noopener noreferrer" title="DiSAuth: A DNS-based secure authorization framework for protecting data decoupled from applications">DiSAuth</a><a href="https://doi.org/10.1016/j.infsof.2026.108041" target="_blank" rel="noopener noreferrer" title="Structured policy modeling and context-aware generation for multi-jurisdictional compliance in global software systems">CBCMS</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="news" class="band">
+      <div class="wrap section">
+        <h2>News</h2>
+        <ol class="timeline">
+          <li><time datetime="2026-12">Dec 2026</time><p>I will serve as a program committee member for <strong>SIGMOD 2028</strong> and <strong>VLDB 2028</strong>.</p></li>
+          <li><time datetime="2026-09">Sep 2026</time><p>Our data agent <a href="https://en.oceanbase.com/blog/what-it-takes-to-build-a-reliable-data-agent" target="_blank" rel="noopener noreferrer">Scout</a> topped the Data Agent Benchmark with 90.62% accuracy, becoming the <strong>first submission to exceed 90%</strong>.</p></li>
+          <li><time datetime="2026-06">Jun 2026</time><p>Our paper on <a href="#pdet">PDET-LSH</a> was accepted by <strong>IEEE TKDE</strong>.</p></li>
+          <li><time datetime="2026-05">May 2026</time><p>Our tutorial <a href="https://icde2026.github.io/tutorials.html" target="_blank" rel="noopener noreferrer">The Virtuous Cycle: AI-Powered Vector Search and Vector Search-Augmented AI</a> was accepted at <strong>ICDE 2026</strong>.</p></li>
+          <li><time datetime="2026-04">Apr 2026</time><p>I will serve as <strong>Workshop Proceedings Chair</strong> for <a href="https://www.vldb.org/2026/Workshops/vldb.html" target="_blank" rel="noopener noreferrer">VLDB 2026</a>.</p></li>
+          <li><time datetime="2026-02">Feb 2026</time><p>Our paper on <a href="#taco">TaCo</a> was accepted at <strong>SIGMOD 2026</strong>.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="publications" class="wrap section">
+      <div class="section-head">
+        <h2>Publications</h2>
+        <div class="filters scripted">
+          <div class="switcher" role="group" aria-label="Publications">
+            <button id="selected" type="button" aria-pressed="true">Selected</button>
+            <button id="all" type="button" aria-pressed="false">All <span class="count">(14)</span></button>
+          </div>
+          <button id="search" type="button" class="square" aria-controls="query-bar" aria-expanded="false" aria-label="Search publications"><svg class="icon search" aria-hidden="true"><use href="#i-search"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div id="query-bar" hidden>
+        <svg class="icon search" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" autocomplete="off" aria-label="Search publications">
+        <span class="results" role="status"></span>
+      </div>
+      <div id="papers" class="selected">
+      <article class="paper featured" id="pdet" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/pdet.svg" data-source="https://arxiv.org/html/2603.24920v1#S3.F4" data-label="Figure 4. Parallel encoding, index construction, and search in PDET-LSH." aria-label="Enlarge diagram — Parallel encoding, index construction, and search in PDET-LSH">
+          <img src="jiuqi/assets/figures/pdet.svg" width="1870" height="949" loading="lazy" alt="Parallel encoding, index construction, and search in PDET-LSH">
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="IEEE Transactions on Knowledge and Data Engineering">TKDE 2026</span>
+          <h3><a href="https://doi.org/10.1109/TKDE.2026.3677369" target="_blank" rel="noopener noreferrer">PDET-LSH: Scalable In-Memory Indexing for High-Dimensional Approximate Nearest Neighbor Search with Quality Guarantees</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Xiaodong Lee, Botao Peng, Quanqing Xu, Chuanhui Yang, Themis Palpanas</p>
+          <p class="takeaway">
+            <span class="detail">PDET-LSH splits indexing and search across CPU cores<span class="level-2"> while matching DET-LSH’s accuracy</span>.<span class="level-3"> Separate workers find and rerank candidate vectors.</span> In tests against other LSH methods<span class="level-1"> on large datasets</span>, it built indexes up to 40× faster and answered queries up to 62× faster.</span>
+            <span class="brief">PDET-LSH uses multiple CPU cores to accelerate <span class="level-1">indexing and </span>search<span class="level-2"> on high-dimensional vectors</span> while preserving DET-LSH’s accuracy.</span>
+          </p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2603.24920" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <a href="https://github.com/WeiJiuQi/DET-LSH" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Wei2026pdet,
+  author = {Jiuqi Wei and Xiaodong Lee and Botao Peng and Quanqing Xu and Chuanhui Yang and Themis Palpanas},
+  title = {{PDET-LSH: Scalable In-Memory Indexing for High-Dimensional Approximate Nearest Neighbor Search with Quality Guarantees}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year = {2026},
+  volume = {38},
+  number = {6},
+  pages = {3818--3834},
+  doi = {10.1109/TKDE.2026.3677369}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper featured" id="taco" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/taco.png" data-source="https://arxiv.org/pdf/2603.24919#page=7" data-label="Figure 2. TaCo balances entropy across subspaces by projecting a data distribution onto different axes." aria-label="Enlarge diagram — Geometric illustration of entropy averaging across two subspaces in TaCo">
+          <img src="jiuqi/assets/figures/taco.png" width="1808" height="1240" loading="lazy" alt="Geometric illustration of entropy averaging across two subspaces in TaCo">
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="Proceedings of the ACM on Management of Data">SIGMOD 2026</span>
+          <h3><a href="https://doi.org/10.1145/3802118" target="_blank" rel="noopener noreferrer">TaCo: Data-adaptive and Query-aware Subspace Collision for High-dimensional Approximate Nearest Neighbor Search</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Zhenyu Liao, Ruoyu Han, Quanqing Xu, Chuanhui Yang, Themis Palpanas</p>
+          <p class="takeaway">
+            <span class="detail">TaCo <span class="level-2">balances information across subspaces and </span>adjusts the search budget for each query<span class="level-1"> to skip unlikely matches</span>. In our tests, it built indexes up to 8× faster and used 40% less memory than earlier subspace collision methods<span class="level-3"> while handling over 1.5× as many queries per second</span>.</span>
+            <span class="brief">TaCo adapts vector search to each query and uses 40% less <span class="level-1">index </span>memory than earlier <span class="level-2">subspace collision </span>methods<span class="level-1"> in our tests</span>.</span>
+          </p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2603.24919" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <a href="https://github.com/WeiJiuQi/TaCo" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Wei2026taco,
+  author = {Jiuqi Wei and Zhenyu Liao and Ruoyu Han and Quanqing Xu and Chuanhui Yang and Themis Palpanas},
+  title = {{TaCo: Data-adaptive and Query-aware Subspace Collision for High-dimensional Approximate Nearest Neighbor Search}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2026},
+  volume = {4},
+  number = {3},
+  pages = {241:1--241:28},
+  doi = {10.1145/3802118}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper featured" id="cycle" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/cycle.png" data-source="https://arxiv.org/pdf/2603.09347#page=2" data-label="Figure 1. AI and vector search across indexing, retrieval, and generation." aria-label="Enlarge diagram — AI and vector search across indexing, retrieval, and generation">
+          <img src="jiuqi/assets/figures/cycle.png" width="1295" height="710" loading="lazy" alt="AI and vector search across indexing, retrieval, and generation">
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="IEEE International Conference on Data Engineering">ICDE 2026</span>
+          <h3><a href="https://doi.org/10.1109/ICDE65706.2026.00309" target="_blank" rel="noopener noreferrer">The Virtuous Cycle: AI-Powered Vector Search and Vector Search-Augmented AI</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Quanqing Xu, Chuanhui Yang</p>
+          <p class="takeaway">
+            <span class="detail">This tutorial shows how AI improves vector search with learned indexes<span class="level-1">, adaptive pruning, and automated tuning</span>. It explains how language models use retrieval to answer complex questions<span class="level-2"> with evidence from external sources</span><span class="level-3"> and how to tune retrieval and generation together</span>.</span>
+            <span class="brief">We show how AI improves vector search and how retrieval helps <span class="level-1">language </span>models <span class="level-2">use outside knowledge to </span>answer questions<span class="level-1"> more accurately</span>.</span>
+          </p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2603.09347" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Wei2026cycle,
+  author = {Jiuqi Wei and Quanqing Xu and Chuanhui Yang},
+  title = {{The Virtuous Cycle: AI-Powered Vector Search and Vector Search-Augmented AI}},
+  booktitle = {IEEE International Conference on Data Engineering},
+  year = {2026},
+  pages = {4120--4126},
+  doi = {10.1109/ICDE65706.2026.00309}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="policy" lang="en">
+        <div class="citation">
+          <span class="venue" title="Information and Software Technology">IST 2026</span>
+          <h3><a href="https://doi.org/10.1016/j.infsof.2026.108041" target="_blank" rel="noopener noreferrer">Structured policy modeling and context-aware generation for multi-jurisdictional compliance in global software systems</a></h3>
+          <p class="authors">Zhixian Zhuang, Xiaodong Lee, Aiyao Zhang, <strong>Jiuqi Wei</strong>, Yufan Fu, Botao Peng</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1016/j.infsof.2026.108041" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Zhuang2026policy,
+  author = {Zhixian Zhuang and Xiaodong Lee and Aiyao Zhang and Jiuqi Wei and Yufan Fu and Botao Peng},
+  title = {{Structured policy modeling and context-aware generation for multi-jurisdictional compliance in global software systems}},
+  journal = {Information and Software Technology},
+  year = {2026},
+  volume = {193},
+  pages = {108041},
+  doi = {10.1016/j.infsof.2026.108041}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper featured" id="suco" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/suco.png" data-source="https://arxiv.org/pdf/2411.14754#page=3" data-label="Figure 1. Neighbors in the original space, rankings along each axis, and the combined subspace collision score." aria-label="Enlarge diagram — Subspace collision scoring in SuCo">
+          <span class="suco-panels">
+            <img src="jiuqi/assets/figures/suco-points.png" width="672" height="645" loading="lazy" alt="Points and query in two dimensions">
+            <img src="jiuqi/assets/figures/suco-x.png" width="465" height="678" loading="lazy" alt="Neighbors ranked along the x-axis">
+          </span>
+          <span class="suco-panels">
+            <img src="jiuqi/assets/figures/suco-y.png" width="465" height="678" loading="lazy" alt="Neighbors ranked along the y-axis">
+            <img src="jiuqi/assets/figures/suco-score.png" width="606" height="648" loading="lazy" alt="Candidates ranked by subspace collision score">
+          </span>
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="Proceedings of the ACM on Management of Data">SIGMOD 2025</span>
+          <h3><a href="https://doi.org/10.1145/3709729" target="_blank" rel="noopener noreferrer">Subspace Collision: An Efficient and Accurate Framework for High-dimensional Approximate Nearest Neighbor Search</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Xiaodong Lee, Zhenyu Liao, Themis Palpanas, Botao Peng</p>
+          <p class="takeaway">
+            <span class="detail">SuCo counts how often vectors share a cell with the query across subspaces<span class="level-3"> to identify likely neighbors for exact distance checks</span>. In our tests, it answered queries 10–100× faster than competing methods<span class="level-1"> with quality guarantees</span><span class="level-2"> while using at most a tenth of their index memory</span>.</span>
+            <span class="brief">SuCo finds close matches by counting how often vectors share a cell<span class="level-1"> with the query</span> across <span class="level-2">multiple </span>subspaces<span class="level-2"> of the original dataset</span>.</span>
+          </p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2411.14754" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <a href="https://github.com/WeiJiuQi/SuCo" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Wei2025suco,
+  author = {Jiuqi Wei and Xiaodong Lee and Zhenyu Liao and Themis Palpanas and Botao Peng},
+  title = {{Subspace Collision: An Efficient and Accurate Framework for High-dimensional Approximate Nearest Neighbor Search}},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2025},
+  volume = {3},
+  number = {1},
+  pages = {79:1--79:29},
+  doi = {10.1145/3709729}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="polaris" lang="en">
+        <div class="citation">
+          <span class="venue" title="IEEE 24th International Conference on Trust, Security and Privacy in Computing and Communications">TrustCom 2025</span>
+          <h3><a href="https://doi.org/10.1109/TrustCom66490.2025.00173" target="_blank" rel="noopener noreferrer">POLARIS: Cross-Domain Access Control via Verifiable Identity and Policy-Based Authorization</a></h3>
+          <p class="authors">Aiyao Zhang, Xiaodong Lee, Zhixian Zhuang, <strong>Jiuqi Wei</strong>, Yufan Fu, Botao Peng</p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2511.22017" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Zhang2025polaris,
+  author = {Aiyao Zhang and Xiaodong Lee and Zhixian Zhuang and Jiuqi Wei and Yufan Fu and Botao Peng},
+  title = {{POLARIS: Cross-Domain Access Control via Verifiable Identity and Policy-Based Authorization}},
+  booktitle = {IEEE 24th International Conference on Trust, Security and Privacy in Computing and Communications},
+  year = {2025},
+  pages = {1489--1498},
+  doi = {10.1109/TrustCom66490.2025.00173}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper featured" id="dominate" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/dia-full.png" data-source="https://link.springer.com/article/10.1007/s11280-025-01337-z/figures/4" data-label="Figure 4. Data Interoperating Architecture (DIA)." aria-label="Enlarge diagram — Data Interoperating Architecture">
+          <img src="jiuqi/assets/figures/dia.png" width="685" height="422" loading="lazy" alt="How end users and applications interact with the Data Interoperating System and a personal data store">
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="World Wide Web">WWWJ 2025</span>
+          <h3><a href="https://doi.org/10.1007/s11280-025-01337-z" target="_blank" rel="noopener noreferrer">Dominate data by yourself: a decentralized scheme for data interoperation when data is decoupled from applications</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Xiaodong Lee, Yufan Fu, Ying Li, Botao Peng</p>
+          <p class="takeaway">
+            <span class="detail">DIA separates data from applications<span class="level-1"> so users retain control over access</span>. A decentralized directory<span class="level-2"> maps identifiers to data locations and</span> helps apps find records in personal data stores without collecting the records itself<span class="level-3">. Each store enforces the permissions set by its owner</span>.</span>
+            <span class="brief">DIA lets people decide which applications can access records in their personal stores<span class="level-1"> via a directory</span><span class="level-2"> that keeps no copies of the data</span>.</span>
+          </p>
+          <div class="resources">
+            <a href="https://doi.org/10.1007/s11280-025-01337-z" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Wei2025dominate,
+  author = {Jiuqi Wei and Xiaodong Lee and Yufan Fu and Ying Li and Botao Peng},
+  title = {{Dominate data by yourself: a decentralized scheme for data interoperation when data is decoupled from applications}},
+  journal = {World Wide Web},
+  year = {2025},
+  volume = {28},
+  number = {3},
+  pages = {31},
+  doi = {10.1007/s11280-025-01337-z}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper featured" id="det" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/det.png" data-source="https://www.vldb.org/pvldb/vol17/p2241-wei.pdf#page=5" data-label="Figure 2. Encoding, indexing, and querying with DET-LSH." aria-label="Enlarge diagram — Encoding, indexing, and querying with DET-LSH">
+          <img src="jiuqi/assets/figures/det-index.png" width="1476" height="558" loading="lazy" alt="DET-LSH index construction with dynamic encoding trees">
+          <img src="jiuqi/assets/figures/det-query.png" width="1494" height="558" loading="lazy" alt="Query processing across the resulting trees">
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="Proceedings of the VLDB Endowment">VLDB 2024</span>
+          <h3><a href="https://doi.org/10.14778/3665844.3665854" target="_blank" rel="noopener noreferrer">DET-LSH: A Locality-Sensitive Hashing Scheme with Dynamic Encoding Tree for Approximate Nearest Neighbor Search</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Botao Peng, Xiaodong Lee, Themis Palpanas</p>
+          <p class="takeaway">
+            <span class="detail">DET-LSH uses dynamic encoding trees to search multiple projections<span class="level-2"> for close matches</span><span class="level-3"> with probabilistic accuracy guarantees</span>. It built indexes up to 6× faster and answered queries up to 2× faster than other LSH methods<span class="level-1"> in our experiments</span><span class="level-2"> while returning more accurate results</span>.</span>
+            <span class="brief">DET-LSH speeds up nearest neighbor search<span class="level-2"> in high dimensions</span> by storing vectors in dynamic encoding trees<span class="level-1"> for range queries</span>.</span>
+          </p>
+          <div class="resources">
+            <a href="https://www.vldb.org/pvldb/vol17/p2241-wei.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <a href="https://github.com/WeiJiuQi/DET-LSH" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Wei2024det,
+  author = {Jiuqi Wei and Botao Peng and Xiaodong Lee and Themis Palpanas},
+  title = {{DET-LSH: A Locality-Sensitive Hashing Scheme with Dynamic Encoding Tree for Approximate Nearest Neighbor Search}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2024},
+  volume = {17},
+  number = {9},
+  pages = {2241--2254},
+  doi = {10.14778/3665844.3665854}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="disauth" lang="en">
+        <div class="citation">
+          <span class="venue" title="Computer Networks">Computer Networks 2024</span>
+          <h3><a href="https://doi.org/10.1016/j.comnet.2024.110774" target="_blank" rel="noopener noreferrer">DiSAuth: A DNS-based secure authorization framework for protecting data decoupled from applications</a></h3>
+          <p class="authors">Ying Li, <strong>Jiuqi Wei</strong>, Ziyu Fei, Yufan Fu, Xiaodong Lee</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1016/j.comnet.2024.110774" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Li2024disauth,
+  author = {Ying Li and Jiuqi Wei and Ziyu Fei and Yufan Fu and Xiaodong Lee},
+  title = {{DiSAuth: A DNS-based secure authorization framework for protecting data decoupled from applications}},
+  journal = {Computer Networks},
+  year = {2024},
+  volume = {254},
+  pages = {110774},
+  doi = {10.1016/j.comnet.2024.110774}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="dns" lang="en">
+        <div class="citation">
+          <span class="venue" title="Computer Networks">Computer Networks 2024</span>
+          <h3><a href="https://doi.org/10.1016/j.comnet.2024.110777" target="_blank" rel="noopener noreferrer">Securing the internet’s backbone: A blockchain-based and incentive-driven architecture for DNS cache poisoning defense</a></h3>
+          <p class="authors">Yufan Fu, Xiaodong Lee, <strong>Jiuqi Wei</strong>, Ying Li, Botao Peng</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1016/j.comnet.2024.110777" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@article{Fu2024dns,
+  author = {Yufan Fu and Xiaodong Lee and Jiuqi Wei and Ying Li and Botao Peng},
+  title = {{Securing the internet’s backbone: A blockchain-based and incentive-driven architecture for DNS cache poisoning defense}},
+  journal = {Computer Networks},
+  year = {2024},
+  volume = {254},
+  pages = {110777},
+  doi = {10.1016/j.comnet.2024.110777}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="cbcms" lang="en">
+        <div class="citation">
+          <span class="venue" title="IEEE International Conference on Big Data">IEEE Big Data 2024</span>
+          <h3><a href="https://doi.org/10.1109/BigData62323.2024.10826075" target="_blank" rel="noopener noreferrer">CBCMS: A Compliance Management System for Cross-Border Data Transfer</a></h3>
+          <p class="authors">Zhixian Zhuang, Xiaodong Lee, <strong>Jiuqi Wei</strong>, Yufan Fu, Aiyao Zhang</p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2412.08993" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Zhuang2024cbcms,
+  author = {Zhixian Zhuang and Xiaodong Lee and Jiuqi Wei and Yufan Fu and Aiyao Zhang},
+  title = {{CBCMS: A Compliance Management System for Cross-Border Data Transfer}},
+  booktitle = {IEEE International Conference on Big Data},
+  year = {2024},
+  pages = {4789--4798},
+  doi = {10.1109/BigData62323.2024.10826075}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="dia" lang="en">
+        <div class="citation">
+          <span class="venue" title="IEEE 47th Annual Computers, Software, and Applications Conference">COMPSAC 2023</span>
+          <h3><a href="https://doi.org/10.1109/COMPSAC57700.2023.00065" target="_blank" rel="noopener noreferrer">Data interoperating architecture (DIA): Decoupling data and applications to give back your data ownership</a></h3>
+          <p class="authors"><strong>Jiuqi Wei</strong>, Ying Li, Yufan Fu, Youyi Zhang, Xiaodong Li</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1109/COMPSAC57700.2023.00065" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Wei2023dia,
+  author = {Jiuqi Wei and Ying Li and Yufan Fu and Youyi Zhang and Xiaodong Li},
+  title = {{Data interoperating architecture (DIA): Decoupling data and applications to give back your data ownership}},
+  booktitle = {IEEE 47th Annual Computers, Software, and Applications Conference},
+  year = {2023},
+  pages = {438--447},
+  doi = {10.1109/COMPSAC57700.2023.00065}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="ti-dns" lang="en">
+        <div class="citation">
+          <span class="venue" title="IEEE 22nd International Conference on Trust, Security and Privacy in Computing and Communications">TrustCom 2023</span>
+          <h3><a href="https://doi.org/10.1109/TrustCom60117.2023.00055" target="_blank" rel="noopener noreferrer">TI-DNS: A Trusted and Incentive DNS Resolution Architecture based on Blockchain</a></h3>
+          <p class="authors">Yufan Fu, <strong>Jiuqi Wei</strong>, Ying Li, Botao Peng, Xiaodong Li</p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2312.04114" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Fu2023tidns,
+  author = {Yufan Fu and Jiuqi Wei and Ying Li and Botao Peng and Xiaodong Li},
+  title = {{TI-DNS: A Trusted and Incentive DNS Resolution Architecture based on Blockchain}},
+  booktitle = {IEEE 22nd International Conference on Trust, Security and Privacy in Computing and Communications},
+  year = {2023},
+  pages = {265--274},
+  doi = {10.1109/TrustCom60117.2023.00055}
+}</template>
+        </div>
+      </article>
+
+      <article class="paper" id="flexauth" lang="en">
+        <div class="citation">
+          <span class="venue" title="IEEE 22nd International Conference on Trust, Security and Privacy in Computing and Communications">TrustCom 2023</span>
+          <h3><a href="https://doi.org/10.1109/TrustCom60117.2023.00243" target="_blank" rel="noopener noreferrer">FlexAuth: A Decentralized Authorization System with Flexible Delegation</a></h3>
+          <p class="authors">Ziyu Fei, Ying Li, <strong>Jiuqi Wei</strong>, Yufan Fu, Botao Peng, Xiaodong Li</p>
+          <div class="resources">
+            <a href="https://doi.org/10.1109/TrustCom60117.2023.00243" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Fei2023flexauth,
+  author = {Ziyu Fei and Ying Li and Jiuqi Wei and Yufan Fu and Botao Peng and Xiaodong Li},
+  title = {{FlexAuth: A Decentralized Authorization System with Flexible Delegation}},
+  booktitle = {IEEE 22nd International Conference on Trust, Security and Privacy in Computing and Communications},
+  year = {2023},
+  pages = {1780--1797},
+  doi = {10.1109/TrustCom60117.2023.00243}
+}</template>
+        </div>
+      </article>
+      </div>
+      <p id="no-results" hidden>No papers found. Try another title, author, venue or year.</p>
+      <div class="more"><a href="https://dblp.org/pid/353/5203.html" target="_blank" rel="noopener noreferrer">Bibliography on DBLP</a><button class="scripted" type="button" id="expand">View all 14 publications</button></div>
+    </section>
+
+    <section id="service" class="band">
+      <div class="wrap section">
+        <h2>Professional Service</h2>
+        <dl class="service-list">
+          <div>
+            <dt>Workshop Proceedings Chair</dt>
+            <dd><a href="https://www.vldb.org/2026/Workshops/vldb.html" target="_blank" rel="noopener noreferrer">VLDB 2026</a><a href="https://www.vldb.org/2025/Workshops/vldb.html" target="_blank" rel="noopener noreferrer">VLDB 2025</a></dd>
+          </div>
+          <div>
+            <dt>Program Committee &amp; Reviewing</dt>
+            <dd><strong>VLDB 2028</strong><strong>SIGMOD 2028</strong><strong>VLDB 2027</strong><strong>KDD 2027</strong></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap columns">
+        <section id="honors" class="section">
+          <h2>Selected Honors &amp; Awards</h2>
+          <ul class="awards">
+            <li><svg class="icon star" aria-hidden="true"><use href="#i-star"/></svg><div><strong>Ant Star Talent Program</strong><p>Selected by Ant Group</p></div></li>
+            <li><svg class="icon award" aria-hidden="true"><use href="#i-award"/></svg><div><strong>SIGMOD 2025 Travel Grant</strong><p>ACM SIGMOD</p></div></li>
+          </ul>
+        </section>
+        <section id="talks" class="section">
+          <h2>Invited Talks</h2>
+          <div class="talk">
+            <h3 lang="en">Subspace Collision: A Novel Vector Search Framework</h3>
+            <div class="event">
+              <time datetime="2025-07">Jul 2025</time>
+              <div><strong>ByteDance Research, US</strong>
+              <p>Online, hosted by <a href="https://scholar.google.com/citations?user=-TBzBfkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Ye Liu</a></p></div>
+            </div>
+            <div class="event">
+              <time datetime="2025-05">May 2025</time>
+              <div><strong>Academy of Mathematics and Systems Science, Chinese Academy of Sciences</strong>
+              <p>Hosted by <a href="http://www.chuanzhou.online/" target="_blank" rel="noopener noreferrer">Chuan Zhou</a></p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+  </main>
+  <footer><div class="wrap">© Jiuqi Wei <a href="#about">Back to top</a></div></footer>
+
+  <dialog id="viewer" aria-labelledby="figure-title">
+    <div class="dialog-title">
+      <h2 id="figure-title">Paper figure</h2>
+      <form method="dialog"><button aria-label="Close diagram" class="square" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="figure-sheet"><img alt=""></div>
+    <p><span id="figure-note"></span> <a id="source-paper" target="_blank" rel="noopener noreferrer">View in paper</a></p>
+  </dialog>
+
+  <dialog id="modal" aria-labelledby="modal-heading">
+    <div class="dialog-title"><h2 id="modal-heading">BibTeX</h2>
+      <button type="button" id="dismiss" aria-label="Close" class="square" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="contact-view" hidden>
+      <div class="emails">
+        <div><a href="mailto:weijiuqi.wjq@antgroup.com"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>weijiuqi.wjq@antgroup.com</a><button type="button" class="copy square scripted" aria-label="Copy weijiuqi.wjq@antgroup.com" data-value="weijiuqi.wjq@antgroup.com"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+        <div><a href="mailto:jiuqi.wei@hotmail.com"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>jiuqi.wei@hotmail.com</a><button type="button" class="copy square scripted" aria-label="Copy jiuqi.wei@hotmail.com" data-value="jiuqi.wei@hotmail.com"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+      </div>
+    </div>
+    <div id="bib-view" hidden>
+      <pre id="bib-text" lang="en" tabindex="0"></pre>
+      <button type="button" class="copy button primary"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg>Copy BibTeX</button>
+    </div>
+    <div class="feedback" role="status"></div>
+  </dialog>
+</body>
+</html>
+{% endraw %}
