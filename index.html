@@ -167,11 +167,11 @@
         </a>
         <div class="citation">
           <span class="venue" title="International Conference on Learning Representations">ICLR 2027</span>
-          <h3><a href="https://arxiv.org/abs/2604.08584" target="_blank" rel="noopener noreferrer">CSAttention: Centroid-Scoring Attention for Accelerating LLM Inference</a></h3>
+          <h3><a href="https://arxiv.org/abs/2604.08584" target="_blank" rel="noopener noreferrer">CSAttention: Centroid-Scoring Sparse Attention for Reusable-Prefix Long-Context LLM Serving</a></h3>
           <p class="authors">Chuxu Song, Zhencan Peng, <strong>Jiuqi Wei<sup title="Corresponding author" aria-label="Corresponding author">†</sup></strong>, Chuanhui Yang</p>
           <p class="takeaway">
-            <span class="detail">CSAttention replaces repeated scans of long prompts with table lookups<span class="level-1"> during decoding</span>.<span class="level-3"> It computes key scores for each query centroid once per prompt.</span> At 95% sparsity, its <span class="level-2">average </span>LongBench scores <span class="level-2">across three models </span>stayed within 0.37 points of full attention.</span>
-            <span class="brief">CSAttention speeds up decoding<span class="level-1"> for long prompts</span> by reusing key scores<span class="level-1"> that it</span> computed during prefill<span class="level-2"> and stored in lookup tables</span>.</span>
+            <span class="detail">CSAttention indexes reusable prefixes such as system prompts<span class="level-1"> and tool definitions</span><span class="level-3">, letting requests share precomputed scores</span>. Compared with full attention<span class="level-3"> at 128K tokens</span>, it delivers up to 4.24× the decoding throughput<span class="level-2"> and up to 3.80× end-to-end speedup</span> at similar accuracy.</span>
+            <span class="brief">With shared <span class="level-1">system </span>prompts<span class="level-2"> or tool definitions</span>, CSAttention decodes up to 4.24× as fast as full attention at similar accuracy.</span>
           </p>
           <div class="resources">
             <a href="https://arxiv.org/pdf/2604.08584" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
@@ -179,7 +179,7 @@
           </div>
           <template class="bib">@inproceedings{Song2027csattention,
   author = {Chuxu Song and Zhencan Peng and Jiuqi Wei and Chuanhui Yang},
-  title = {{CSAttention: Centroid-Scoring Attention for Accelerating LLM Inference}},
+  title = {{CSAttention: Centroid-Scoring Sparse Attention for Reusable-Prefix Long-Context LLM Serving}},
   booktitle = {International Conference on Learning Representations},
   year = {2027},
   url = {https://arxiv.org/abs/2604.08584}
