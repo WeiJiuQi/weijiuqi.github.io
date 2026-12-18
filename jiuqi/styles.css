@@ -162,6 +162,10 @@ h1 {font-size:clamp(3.68rem,5vw,4.65rem);line-height:1.03;letter-spacing:-.052em
 .venue {display:inline-block;background:var(--pale);color:var(--blue);border-radius:.32rem;font-size:.8rem;letter-spacing:.02em;font-weight:660;padding:.23rem .56rem;line-height:1.35;vertical-align:top}
 .paper h3 {margin:.48rem 0 .32rem;max-width:68ch}
 .authors {font-size:.94rem;color:var(--secondary)}
+.publication-title {display:flex;align-items:baseline;flex-wrap:wrap;gap:.24rem 1.15rem}
+.author-key {font-size:.85rem;color:var(--secondary);white-space:nowrap}
+.author-key span,.authors sup {color:var(--blue);font-weight:650}
+.authors sup {font-size:.78em;line-height:0;margin-left:.08em}
 .takeaway {container:summary / inline-size;font-size:1rem;line-height:1.55;margin-top:.52rem;max-width:50rem;text-wrap:balance}
 /* Each version is a complete summary. Add detail as the text column grows. */
 .takeaway .brief {display:none}

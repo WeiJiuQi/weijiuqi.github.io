@@ -130,6 +130,7 @@
       <div class="wrap section">
         <h2>News</h2>
         <ol class="timeline">
+          <li><time datetime="2026-12">Dec 2026</time><p>Our paper on <a href="#csattention">CSAttention</a> was accepted at <strong>ICLR 2027</strong>.</p></li>
           <li><time datetime="2026-12">Dec 2026</time><p>I will serve as a program committee member for <strong>SIGMOD 2028</strong> and <strong>VLDB 2028</strong>.</p></li>
           <li><time datetime="2026-09">Sep 2026</time><p>Our data agent <a href="https://en.oceanbase.com/blog/what-it-takes-to-build-a-reliable-data-agent" target="_blank" rel="noopener noreferrer">Scout</a> topped the Data Agent Benchmark with 90.62% accuracy, becoming the <strong>first submission to exceed 90%</strong>.</p></li>
           <li><time datetime="2026-06">Jun 2026</time><p>Our paper on <a href="#pdet">PDET-LSH</a> was accepted by <strong>IEEE TKDE</strong>.</p></li>
@@ -142,11 +143,14 @@
 
     <section id="publications" class="wrap section">
       <div class="section-head">
-        <h2>Publications</h2>
+        <div class="publication-title">
+          <h2>Publications</h2>
+          <p class="author-key"><span>†</span> Corresponding author</p>
+        </div>
         <div class="filters scripted">
           <div class="switcher" role="group" aria-label="Publications">
             <button id="selected" type="button" aria-pressed="true">Selected</button>
-            <button id="all" type="button" aria-pressed="false">All <span class="count">(14)</span></button>
+            <button id="all" type="button" aria-pressed="false">All <span class="count">(15)</span></button>
           </div>
           <button id="search" type="button" class="square" aria-controls="query-bar" aria-expanded="false" aria-label="Search publications"><svg class="icon search" aria-hidden="true"><use href="#i-search"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
@@ -156,6 +160,33 @@
         <span class="results" role="status"></span>
       </div>
       <div id="papers" class="selected">
+      <article class="paper featured" id="csattention" lang="en">
+        <a class="figure" href="jiuqi/assets/figures/csattention.png" data-source="https://arxiv.org/pdf/2604.08584#page=4" data-label="Figure 2. CSAttention builds lookup tables during prefill and combines scores across subspaces during decoding." aria-label="Enlarge diagram — CSAttention prefill and decoding architecture">
+          <img src="jiuqi/assets/figures/csattention.png" width="1752" height="1008" loading="lazy" alt="CSAttention clusters queries and stores key scores during prefill, then combines scores from the nearest centroids to select keys during decoding.">
+          <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"/></svg>
+        </a>
+        <div class="citation">
+          <span class="venue" title="International Conference on Learning Representations">ICLR 2027</span>
+          <h3><a href="https://arxiv.org/abs/2604.08584" target="_blank" rel="noopener noreferrer">CSAttention: Centroid-Scoring Attention for Accelerating LLM Inference</a></h3>
+          <p class="authors">Chuxu Song, Zhencan Peng, <strong>Jiuqi Wei<sup title="Corresponding author" aria-label="Corresponding author">†</sup></strong>, Chuanhui Yang</p>
+          <p class="takeaway">
+            <span class="detail">CSAttention replaces repeated scans of long prompts with table lookups<span class="level-1"> during decoding</span>.<span class="level-3"> It computes key scores for each query centroid once per prompt.</span> At 95% sparsity, its <span class="level-2">average </span>LongBench scores <span class="level-2">across three models </span>stayed within 0.37 points of full attention.</span>
+            <span class="brief">CSAttention speeds up decoding<span class="level-1"> for long prompts</span> by reusing key scores<span class="level-1"> that it</span> computed during prefill<span class="level-2"> and stored in lookup tables</span>.</span>
+          </p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2604.08584" target="_blank" rel="noopener noreferrer"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="cite" aria-haspopup="dialog"><svg class="icon quote" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+          </div>
+          <template class="bib">@inproceedings{Song2027csattention,
+  author = {Chuxu Song and Zhencan Peng and Jiuqi Wei and Chuanhui Yang},
+  title = {{CSAttention: Centroid-Scoring Attention for Accelerating LLM Inference}},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2604.08584}
+}</template>
+        </div>
+      </article>
+
       <article class="paper featured" id="pdet" lang="en">
         <a class="figure" href="jiuqi/assets/figures/pdet.svg" data-source="https://arxiv.org/html/2603.24920v1#S3.F4" data-label="Figure 4. Parallel encoding, index construction, and search in PDET-LSH." aria-label="Enlarge diagram — Parallel encoding, index construction, and search in PDET-LSH">
           <img src="jiuqi/assets/figures/pdet.svg" width="1870" height="949" loading="lazy" alt="Parallel encoding, index construction, and search in PDET-LSH">
@@ -510,7 +541,7 @@
       </article>
       </div>
       <p id="no-results" hidden>No papers found. Try another title, author, venue or year.</p>
-      <div class="more"><a href="https://dblp.org/pid/353/5203.html" target="_blank" rel="noopener noreferrer">Bibliography on DBLP</a><button class="scripted" type="button" id="expand">View all 14 publications</button></div>
+      <div class="more"><a href="https://dblp.org/pid/353/5203.html" target="_blank" rel="noopener noreferrer">Bibliography on DBLP</a><button class="scripted" type="button" id="expand">View all 15 publications</button></div>
     </section>
 
     <section id="service" class="band">
